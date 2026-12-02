@@ -229,4 +229,4 @@ else{mvV.pause();mvV.style.display='none';mvI.src=b.querySelector('img').src;mvI
 }
 mvI.onclick=function(){var lb=document.getElementById('lb');lb.firstChild.src=mvI.src;lb.style.display='flex'};
 function goMedia(d){var ts=document.querySelectorAll('.mvthumb'),i=0;for(var k=0;k<ts.length;k++)if(ts[k].className.indexOf('on')>-1)i=k;i=(i+d+ts.length)%ts.length;showMedia(ts[i])}
-</script></body></html>
+</script><script>(function(){var v=document.getElementById('mvVideo');if(!v)return;var done=false;function fb(){if(done)return;done=true;var n=5,i,ps=[];for(i=1;i<=n;i++)ps.push(fetch('trailer-part'+i+'.txt').then(function(r){if(!r.ok)throw 0;return r.text()}));Promise.all(ps).then(function(a){var s=atob(a.join('').replace(/\s+/g,''));var u=new Uint8Array(s.length);for(var k=0;k<s.length;k++)u[k]=s.charCodeAt(k);v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})}).catch(function(){})}v.addEventListener('error',fb)})();</script></body></html>
